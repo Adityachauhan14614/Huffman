@@ -11,6 +11,7 @@
     "frontend:install": "cd frontend && npm install",
     "frontend:dev": "cd frontend && npm run dev",
     "frontend:build": "cd frontend && npm run build",
+    "tunnel": "node scripts/live-tunnel.js",
     "dev": "node server/index.js",
     "start": "node server/index.js"
   },
@@ -28,5 +29,8 @@
     "cors": "^2.8.5",
     "express": "^4.19.2",
     "multer": "^1.4.5-lts.1"
+  },
+  "devDependencies": {
+    "localtunnel": "^2.0.2"
   }
 }

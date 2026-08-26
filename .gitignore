@@ -1,3 +1,6 @@
+node_modules/
+temp/
+live_url.txt
 build/
 out/
 *.huff
