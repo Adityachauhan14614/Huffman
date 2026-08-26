@@ -4,9 +4,11 @@
   "description": "Industry-level Huffman File Compression Studio & Algorithm Visualization Suite",
   "main": "server/index.js",
   "scripts": {
+    "build": "node scripts/build.js",
     "build:cpp": "g++ -std=c++17 -Iinclude src/Benchmark.cpp src/BitReader.cpp src/BitWriter.cpp src/CompressionStats.cpp src/FileManager.cpp src/HuffmanDecoder.cpp src/HuffmanEncoder.cpp src/HuffmanFileFormat.cpp src/HuffmanTree.cpp src/MinHeap.cpp src/Verification.cpp src/main.cpp -o build/huffman.exe",
     "test:cpp": "g++ -std=c++17 -Iinclude src/Benchmark.cpp src/BitReader.cpp src/BitWriter.cpp src/CompressionStats.cpp src/FileManager.cpp src/HuffmanDecoder.cpp src/HuffmanEncoder.cpp src/HuffmanFileFormat.cpp src/HuffmanTree.cpp src/MinHeap.cpp src/Verification.cpp tests/test_suite.cpp -o build/huffman_tests.exe && .\\build\\huffman_tests.exe",
     "server": "node server/index.js",
+    "frontend:install": "cd frontend && npm install",
     "frontend:dev": "cd frontend && npm run dev",
     "frontend:build": "cd frontend && npm run build",
     "dev": "node server/index.js",

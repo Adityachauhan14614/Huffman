@@ -1,5 +1,9 @@
 # Huffman Studio — Lossless File Compression & Algorithm Visualization
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Adityachauhan14614/Huffman)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20Docker-brightgreen.svg)]()
+
 An industry-level lossless data compression laboratory and interactive visualization suite. Built with a high-performance **C++17** Huffman engine underneath and a modern, responsive **React + TypeScript** web application interface.
 
 Designed for B.Tech CSE coursework evaluations, viva defense presentations, technical interviews, and algorithmic data structures benchmarking.
@@ -236,6 +240,34 @@ The C++ unit test suite (`tests/test_suite.cpp`) executes 8 automated test fixtu
 
 ---
 
+---
+
+## 🚀 1-Click Free Cloud Deployment
+
+Deploy Huffman Studio to the cloud in under 60 seconds with zero setup:
+
+### Option 1: Render.com (1-Click Deploy)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Adityachauhan14614/Huffman)
+
+1. Click the **Deploy to Render** button above (or create a new Web Service pointing to `https://github.com/Adityachauhan14614/Huffman`).
+2. Render will automatically detect the [`render.yaml`](file:///c:/Users/arc95/OneDrive/Desktop/Huffman/render.yaml) & [`Dockerfile`](file:///c:/Users/arc95/OneDrive/Desktop/Huffman/Dockerfile) configuration and launch your live service.
+
+### Option 2: Railway.app
+1. Go to [Railway](https://railway.app/) and click **New Project** ➔ **Deploy from GitHub Repo**.
+2. Select `Adityachauhan14614/Huffman`.
+3. Railway builds the container and provides a free public HTTPS domain.
+
+### Option 3: Docker & Cloud VPS
+```bash
+# Clone and run everywhere
+git clone https://github.com/Adityachauhan14614/Huffman.git
+cd Huffman
+docker compose up --build -d
+```
+
+---
+
 ## 📄 License
 
-This project is licensed under the MIT License — see the [LICENSE](file:///c:/Users/arc95/OneDrive/Desktop/nnnnhhnh/LICENSE) file for details.
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+

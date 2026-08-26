@@ -9,7 +9,31 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 const PROJECT_ROOT = path.resolve(__dirname, '..');
-const BIN_PATH = path.join(PROJECT_ROOT, 'build', 'huffman.exe');
+
+function resolveBinaryPath() {
+  if (process.env.HUFFMAN_BIN && fs.existsSync(process.env.HUFFMAN_BIN)) {
+    return process.env.HUFFMAN_BIN;
+  }
+  const candidates = [
+    path.join(PROJECT_ROOT, 'build', 'huffman.exe'),
+    path.join(PROJECT_ROOT, 'build', 'huffman'),
+    path.join(PROJECT_ROOT, 'huffman.exe'),
+    path.join(PROJECT_ROOT, 'huffman')
+  ];
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) {
+      try {
+        if (process.platform !== 'win32') {
+          fs.chmodSync(candidate, 0o755);
+        }
+      } catch (_) {}
+      return candidate;
+    }
+  }
+  return path.join(PROJECT_ROOT, 'build', process.platform === 'win32' ? 'huffman.exe' : 'huffman');
+}
+
+const BIN_PATH = resolveBinaryPath();
 const UPLOADS_DIR = path.join(PROJECT_ROOT, 'temp', 'uploads');
 const OUTPUTS_DIR = path.join(PROJECT_ROOT, 'temp', 'outputs');
 const SAMPLES_DIR = path.join(PROJECT_ROOT, 'samples');
