@@ -1,0 +1,2 @@
+This text sample is intentionally small. Use the test suite or the benchmark
+command with your own binary files to validate arbitrary byte data.

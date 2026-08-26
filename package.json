@@ -1,0 +1,30 @@
+{
+  "name": "huffman-studio",
+  "version": "2.0.0",
+  "description": "Industry-level Huffman File Compression Studio & Algorithm Visualization Suite",
+  "main": "server/index.js",
+  "scripts": {
+    "build:cpp": "g++ -std=c++17 -Iinclude src/Benchmark.cpp src/BitReader.cpp src/BitWriter.cpp src/CompressionStats.cpp src/FileManager.cpp src/HuffmanDecoder.cpp src/HuffmanEncoder.cpp src/HuffmanFileFormat.cpp src/HuffmanTree.cpp src/MinHeap.cpp src/Verification.cpp src/main.cpp -o build/huffman.exe",
+    "test:cpp": "g++ -std=c++17 -Iinclude src/Benchmark.cpp src/BitReader.cpp src/BitWriter.cpp src/CompressionStats.cpp src/FileManager.cpp src/HuffmanDecoder.cpp src/HuffmanEncoder.cpp src/HuffmanFileFormat.cpp src/HuffmanTree.cpp src/MinHeap.cpp src/Verification.cpp tests/test_suite.cpp -o build/huffman_tests.exe && .\\build\\huffman_tests.exe",
+    "server": "node server/index.js",
+    "frontend:dev": "cd frontend && npm run dev",
+    "frontend:build": "cd frontend && npm run build",
+    "dev": "node server/index.js",
+    "start": "node server/index.js"
+  },
+  "keywords": [
+    "huffman",
+    "compression",
+    "greedy-algorithm",
+    "visualization",
+    "binary-tree",
+    "min-heap"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}

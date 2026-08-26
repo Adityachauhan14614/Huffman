@@ -1,0 +1,3 @@
+Hello World!
+This is a Huffman compression test.
+The tool reads bytes, builds a greedy Huffman tree, and writes packed bits.
