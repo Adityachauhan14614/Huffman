@@ -1,12 +1,12 @@
 services:
   - type: web
     name: huffman-studio
-    env: docker
+    env: node
     plan: free
-    dockerfilePath: ./Dockerfile
+    buildCommand: npm run build
+    startCommand: npm start
     healthCheckPath: /api/health
+    autoDeploy: true
     envVars:
-      - key: PORT
-        value: 3001
       - key: NODE_ENV
         value: production

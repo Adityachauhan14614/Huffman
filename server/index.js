@@ -14,23 +14,32 @@ function resolveBinaryPath() {
   if (process.env.HUFFMAN_BIN && fs.existsSync(process.env.HUFFMAN_BIN)) {
     return process.env.HUFFMAN_BIN;
   }
-  const candidates = [
-    path.join(PROJECT_ROOT, 'build', 'huffman.exe'),
-    path.join(PROJECT_ROOT, 'build', 'huffman'),
-    path.join(PROJECT_ROOT, 'huffman.exe'),
-    path.join(PROJECT_ROOT, 'huffman')
-  ];
+  const isWin = process.platform === 'win32';
+  const candidates = isWin
+    ? [
+        path.join(PROJECT_ROOT, 'build', 'huffman.exe'),
+        path.join(PROJECT_ROOT, 'build', 'huffman'),
+        path.join(PROJECT_ROOT, 'huffman.exe'),
+        path.join(PROJECT_ROOT, 'huffman')
+      ]
+    : [
+        path.join(PROJECT_ROOT, 'build', 'huffman'),
+        path.join(PROJECT_ROOT, 'build', 'huffman.exe'),
+        path.join(PROJECT_ROOT, 'huffman'),
+        path.join(PROJECT_ROOT, 'huffman.exe')
+      ];
+
   for (const candidate of candidates) {
     if (fs.existsSync(candidate)) {
       try {
-        if (process.platform !== 'win32') {
+        if (!isWin) {
           fs.chmodSync(candidate, 0o755);
         }
       } catch (_) {}
       return candidate;
     }
   }
-  return path.join(PROJECT_ROOT, 'build', process.platform === 'win32' ? 'huffman.exe' : 'huffman');
+  return path.join(PROJECT_ROOT, 'build', isWin ? 'huffman.exe' : 'huffman');
 }
 
 const BIN_PATH = resolveBinaryPath();
@@ -350,9 +359,10 @@ if (fs.existsSync(FRONTEND_DIST)) {
   });
 }
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`====================================================`);
   console.log(`  Huffman Studio Backend Server Running on Port ${PORT}`);
+  console.log(`  Host: 0.0.0.0`);
   console.log(`  Binary: ${BIN_PATH}`);
   console.log(`====================================================`);
 });
